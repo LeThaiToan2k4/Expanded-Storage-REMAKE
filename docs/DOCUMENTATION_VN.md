@@ -7,8 +7,8 @@
 - **Ten Mod:** Expanded Storage
 - **Mod ID:** `expandedstorage`
 - **Tac gia:** `thaistoanf`
-- **Phien ban Minecraft:** `26.1.1` (Fabric)
-- **Yeu cau:** Fabric Loader (`>=0.20.1`), Fabric API (`>=0.145.4+26.1.1`), Java `25`
+- **Phien ban Minecraft:** `26.1.2` (Fabric)
+- **Yeu cau:** Fabric Loader (`>=0.20.1`), Fabric API (`>=0.155.3+26.1.2`), Java `25`
 - **Kho ma nguon:** https://github.com/LeThaiToan2k4/Expanded-Storage-REMAKE
 - **CurseForge:** https://www.curseforge.com/members/lethaitoan2k4/projects
 - **Ko-fi:** https://ko-fi.com/thaistoanf
