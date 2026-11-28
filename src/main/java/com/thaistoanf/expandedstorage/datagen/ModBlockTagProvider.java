@@ -1,11 +1,12 @@
 package com.thaistoanf.expandedstorage.datagen;
 
-import com.thaistoanf.expandedstorage.block.ExpandedChestBlock;
+import com.thaistoanf.expandedstorage.compat.IdCompat;
 import com.thaistoanf.expandedstorage.core.ChestTier;
-import com.thaistoanf.expandedstorage.registry.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -22,20 +23,20 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider arg) {
-        var pickaxe = valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE);
-        var stone = valueLookupBuilder(BlockTags.NEEDS_STONE_TOOL);
-        var iron = valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL);
-        var diamond = valueLookupBuilder(BlockTags.NEEDS_DIAMOND_TOOL);
-        var piglins = valueLookupBuilder(BlockTags.GUARDED_BY_PIGLINS);
+        var pickaxe = builder(BlockTags.MINEABLE_WITH_PICKAXE);
+        var stone = builder(BlockTags.NEEDS_STONE_TOOL);
+        var iron = builder(BlockTags.NEEDS_IRON_TOOL);
+        var diamond = builder(BlockTags.NEEDS_DIAMOND_TOOL);
+        var piglins = builder(BlockTags.GUARDED_BY_PIGLINS);
 
         for (ChestTier tier : ChestTier.values()) {
-            ExpandedChestBlock block = ModBlocks.get(tier);
-            pickaxe.add(block);
-            piglins.add(block);
+            var key = ResourceKey.create(Registries.BLOCK, IdCompat.id(tier.blockId()));
+            pickaxe.add(key);
+            piglins.add(key);
             switch (tier.miningLevel()) {
-                case ChestTier.MINING_STONE -> stone.add(block);
-                case ChestTier.MINING_IRON -> iron.add(block);
-                case ChestTier.MINING_DIAMOND -> diamond.add(block);
+                case ChestTier.MINING_STONE -> stone.add(key);
+                case ChestTier.MINING_IRON -> iron.add(key);
+                case ChestTier.MINING_DIAMOND -> diamond.add(key);
                 default -> {
                 }
             }

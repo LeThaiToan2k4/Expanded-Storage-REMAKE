@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "expandedstorage:iron_chest",
     "M": "minecraft:gold_ingot"

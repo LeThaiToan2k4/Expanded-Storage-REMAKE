@@ -44,16 +44,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                                 // copper block at slot 8 (bottom-center)
                                 // Avoids conflicting with Vanilla 1.21.9+ minecraft:copper_chest (8 copper
                                 // ingots + vanilla chest).
+                                var copperBlock = Items.COPPER_BLOCK.weathering().unaffected();
                                 shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_CHEST)
                                                 .pattern("III")
                                                 .pattern("ICI")
                                                 .pattern("IBI")
                                                 .define('I', Items.COPPER_INGOT)
-                                                .define('B', Items.COPPER_BLOCK)
+                                                .define('B', copperBlock)
                                                 .define('C', Items.CHEST)
                                                 .unlockedBy(getHasName(Items.CHEST), has(Items.CHEST))
                                                 .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
-                                                .unlockedBy(getHasName(Items.COPPER_BLOCK), has(Items.COPPER_BLOCK))
+                                                .unlockedBy(getHasName(copperBlock), has(copperBlock))
                                                 .save(this.output, recipeKey("copper_chest"));
 
                                 // 2. Iron Chest: expanded copper chest strictly surrounded by 8 iron ingots

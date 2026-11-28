@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "expandedstorage:diamond_chest",
     "O": "minecraft:obsidian"
