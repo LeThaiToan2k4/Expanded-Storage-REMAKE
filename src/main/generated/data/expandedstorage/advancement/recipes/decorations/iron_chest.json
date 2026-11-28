@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "expandedstorage:iron_chest"
+        "recipes": "expandedstorage:iron_chest"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

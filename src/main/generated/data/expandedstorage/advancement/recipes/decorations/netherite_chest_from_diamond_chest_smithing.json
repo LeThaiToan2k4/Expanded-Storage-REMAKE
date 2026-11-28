@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "expandedstorage:netherite_chest_from_diamond_chest_smithing"
+        "recipes": "expandedstorage:netherite_chest_from_diamond_chest_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

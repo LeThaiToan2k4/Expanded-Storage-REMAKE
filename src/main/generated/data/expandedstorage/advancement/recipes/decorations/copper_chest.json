@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "expandedstorage:copper_chest"
+        "recipes": "expandedstorage:copper_chest"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

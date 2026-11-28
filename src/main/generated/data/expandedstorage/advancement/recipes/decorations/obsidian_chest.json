@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "expandedstorage:obsidian_chest"
+        "recipes": "expandedstorage:obsidian_chest"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

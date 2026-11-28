@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "expandedstorage:diamond_chest"
+        "recipes": "expandedstorage:diamond_chest"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

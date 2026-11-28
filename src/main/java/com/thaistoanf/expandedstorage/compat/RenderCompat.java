@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
@@ -216,19 +215,28 @@ public final class RenderCompat {
             int light,
             ModelFeatureRenderer.CrumblingOverlay crumblingOverlay
     ) {
-        RenderType layer = getChestRenderLayer(spriteId);
-        TextureAtlasSprite sprite = materials.get(spriteId);
         queue.submitModel(
                 model,
                 openFactor,
                 matrices,
-                layer,
                 light,
                 OverlayTexture.NO_OVERLAY,
                 -1,
-                sprite,
-                0,
-                crumblingOverlay
+                spriteId,
+                materials,
+                0
         );
+        if (crumblingOverlay != null) {
+            queue.order(1).submitCrumblingOverlay(
+                    model,
+                    openFactor,
+                    matrices,
+                    getChestRenderLayer(spriteId),
+                    light,
+                    OverlayTexture.NO_OVERLAY,
+                    -1,
+                    crumblingOverlay
+            );
+        }
     }
 }

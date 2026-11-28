@@ -5,12 +5,13 @@ import com.thaistoanf.expandedstorage.core.ChestTier;
 import com.thaistoanf.expandedstorage.registry.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -36,8 +37,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         @Override
         protected RecipeProvider createRecipeProvider(
                         HolderLookup.Provider registryLookup,
-                        RecipeOutput exporter) {
-                return new RecipeProvider(registryLookup, exporter) {
+                        BootstrapContext<Recipe<?>> recipeOutput,
+                        BootstrapContext<Advancement> advancementOutput) {
+                return new RecipeProvider(recipeOutput, advancementOutput) {
                         @Override
                         public void buildRecipes() {
                                 // 1. Expanded Copper Chest: vanilla chest surrounded by 7 copper ingots and 1
