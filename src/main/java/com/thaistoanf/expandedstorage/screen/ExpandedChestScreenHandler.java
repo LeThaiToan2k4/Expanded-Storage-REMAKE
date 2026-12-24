@@ -71,7 +71,7 @@ public class ExpandedChestScreenHandler extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++) {
                 int listIdx = row * 9 + col;
                 LayoutCalculator.SlotPos pos = defaultLayout.playerSlots().get(listIdx);
-                Slot slot = new Slot(playerInventory, col + row * 9 + 9, pos.x(), pos.y());
+                Slot slot = new Slot(playerInventory, col + row * 9 + 9, pos.x(), pos.y(), Slot.Section.INVENTORY);
                 this.playerSlots.add(slot);
                 this.addSlot(slot);
             }
@@ -79,7 +79,7 @@ public class ExpandedChestScreenHandler extends AbstractContainerMenu {
         // 9 hotbar slots (indices 0..8)
         for (int col = 0; col < 9; col++) {
             LayoutCalculator.SlotPos pos = defaultLayout.playerSlots().get(27 + col);
-            Slot slot = new Slot(playerInventory, col, pos.x(), pos.y());
+            Slot slot = new Slot(playerInventory, col, pos.x(), pos.y(), Slot.Section.HOTBAR);
             this.playerSlots.add(slot);
             this.addSlot(slot);
         }
@@ -164,7 +164,7 @@ public class ExpandedChestScreenHandler extends AbstractContainerMenu {
         private boolean active = true;
 
         public ToggleableSlot(Container inventory, int index, int x, int y) {
-            super(inventory, index, x, y);
+            super(inventory, index, x, y, Slot.Section.CONTAINER);
         }
 
         public void setActive(boolean active) {

@@ -7,8 +7,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.model.object.chest.ChestModel;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -71,7 +71,7 @@ public final class RenderCompat {
     }
 
     public static void drawRegion(GuiGraphicsExtractor ctx, Identifier tex, int x, int y, int u, int v, int width, int height) {
-        ctx.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, width, height, TEX_SIZE, TEX_SIZE);
+        ctx.blit(GuiPipeline.TEXTURED, tex, x, y, (float) u, (float) v, width, height, TEX_SIZE, TEX_SIZE);
     }
 
     private static void drawTiledRegion(

@@ -11,7 +11,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -26,22 +27,26 @@ public final class ModBlocks {
     private static final Map<ChestTier, BlockItem> ITEMS = new EnumMap<>(ChestTier.class);
 
     public static final ExpandedChestBlock COPPER_CHEST = registerChest(ChestTier.COPPER, MapColor.COLOR_ORANGE,
-            SoundType.COPPER);
+            BlockSoundSets.COPPER);
     public static final ExpandedChestBlock IRON_CHEST = registerChest(ChestTier.IRON, MapColor.METAL,
-            SoundType.METAL);
+            BlockSoundSets.METAL);
     public static final ExpandedChestBlock GOLD_CHEST = registerChest(ChestTier.GOLD, MapColor.GOLD,
-            SoundType.METAL);
+            BlockSoundSets.METAL);
     public static final ExpandedChestBlock DIAMOND_CHEST = registerChest(ChestTier.DIAMOND, MapColor.DIAMOND,
-            SoundType.METAL);
+            BlockSoundSets.METAL);
     public static final ExpandedChestBlock OBSIDIAN_CHEST = registerChest(ChestTier.OBSIDIAN, MapColor.COLOR_BLACK,
-            SoundType.STONE);
+            BlockSoundSets.STONE);
     public static final ExpandedChestBlock NETHERITE_CHEST = registerChest(ChestTier.NETHERITE, MapColor.COLOR_BLACK,
-            SoundType.NETHERITE_BLOCK);
+            BlockSoundSets.NETHERITE_BLOCK);
 
     private ModBlocks() {
     }
 
-    private static ExpandedChestBlock registerChest(ChestTier tier, MapColor mapColor, SoundType sounds) {
+    private static ExpandedChestBlock registerChest(
+            ChestTier tier,
+            MapColor mapColor,
+            ResourceKey<BlockSoundSet> sounds
+    ) {
         Identifier id = IdCompat.id(tier.blockId());
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);

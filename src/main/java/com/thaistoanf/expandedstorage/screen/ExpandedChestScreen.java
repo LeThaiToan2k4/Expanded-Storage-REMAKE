@@ -63,21 +63,22 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
         this.inventoryLabelX = this.layout.playerTitleX();
         this.inventoryLabelY = this.layout.playerTitleY();
         this.menu.applyLayout(this.layout);
+        this.updateSlotWidgets();
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        this.drawControlTooltips(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        this.drawControlTooltips(context, context.mouseX(), context.mouseY());
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractBackground(context, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor context) {
+        super.extractBackground(context);
         boolean dark = ClientConfig.get().darkGui();
         Identifier tex = RenderCompat.guiTexture(dark);
-        double relX = mouseX - this.leftPos;
-        double relY = mouseY - this.topPos;
+        double relX = context.mouseX() - this.leftPos;
+        double relY = context.mouseY() - this.topPos;
 
         // 1. Inactive Smart Tabs behind top chest edge
         if (this.layout.effectiveMode() == GuiMode.SMART_TABBED) {
@@ -155,7 +156,7 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor context) {
         boolean dark = ClientConfig.get().darkGui();
         int color = RenderCompat.titleColor(dark);
 
@@ -223,8 +224,8 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top) {
-        return !this.layout.containsPoint(mouseX - left, mouseY - top);
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        return !this.layout.containsPoint(mouseX - this.leftPos, mouseY - this.topPos);
     }
 
     @Override
@@ -277,7 +278,7 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
 
     private static void playClickSound() {
         Minecraft.getInstance().getSoundManager().play(
-                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f)
+                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)
         );
     }
 }

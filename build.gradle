@@ -7,7 +7,7 @@ version = project.mod_version
 group = project.maven_group
 
 base {
-	// Produces: expandedstorage-rk-fabric-26.1-1.0.0.jar
+	// Produces: expandedstorage-rk-fabric-<minecraft_version>-1.0.0.jar
 	archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"
 }
 
@@ -71,10 +71,11 @@ tasks.named("sourcesJar") {
 }
 
 jar {
-	inputs.property "archivesName", project.base.archivesName
+	def licenseArchiveName = base.archivesName.get()
+	inputs.property "archivesName", licenseArchiveName
 
 	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}" }
+		rename { "${it}_${licenseArchiveName}" }
 	}
 }
 
