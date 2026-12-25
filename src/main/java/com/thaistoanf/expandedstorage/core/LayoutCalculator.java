@@ -1,8 +1,11 @@
 package com.thaistoanf.expandedstorage.core;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Pure, version-agnostic coordinate math for the Expanded Storage T-shape GUI.
@@ -104,7 +107,7 @@ public final class LayoutCalculator {
     public static Layout compute(
             ChestTier tier,
             boolean isDouble,
-            GuiMode requestedMode,
+            @Nullable GuiMode requestedMode,
             int activeTab,
             int screenWidth,
             int screenHeight
@@ -199,8 +202,8 @@ public final class LayoutCalculator {
                 chestPanel.y() + 6,
                 playerPanel.x() + 8,
                 playerPanel.y() + 3,
-                Collections.emptyList(),
-                Collections.unmodifiableList(chestSlots),
+                Objects.requireNonNull(Collections.emptyList()),
+                Objects.requireNonNull(Collections.unmodifiableList(chestSlots)),
                 playerSlots
         );
     }
@@ -263,8 +266,8 @@ public final class LayoutCalculator {
                 chestPanel.y() + 6,
                 playerPanel.x() + 8,
                 playerPanel.y() + 3,
-                Collections.emptyList(),
-                Collections.unmodifiableList(chestSlots),
+                Objects.requireNonNull(Collections.emptyList()),
+                Objects.requireNonNull(Collections.unmodifiableList(chestSlots)),
                 playerSlots
         );
     }
@@ -362,8 +365,8 @@ public final class LayoutCalculator {
                 chestPanel.y() + 6,
                 playerPanel.x() + 8,
                 playerPanel.y() + 3,
-                Collections.unmodifiableList(tabs),
-                Collections.unmodifiableList(chestSlots),
+                Objects.requireNonNull(Collections.unmodifiableList(tabs)),
+                Objects.requireNonNull(Collections.unmodifiableList(chestSlots)),
                 playerSlots
         );
     }
@@ -383,6 +386,6 @@ public final class LayoutCalculator {
         for (int col = 0; col < 9; col++) {
             slots.add(new SlotPos(startX + col * SLOT_SIZE, hotbarY, true));
         }
-        return Collections.unmodifiableList(slots);
+        return Objects.requireNonNull(Collections.unmodifiableList(slots));
     }
 }

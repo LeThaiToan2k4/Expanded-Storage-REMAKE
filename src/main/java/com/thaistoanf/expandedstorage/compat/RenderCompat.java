@@ -20,10 +20,13 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Client-side rendering adapter isolating {@link GuiGraphicsExtractor} texture calls, 9-slice T-shape stitching,
@@ -36,7 +39,7 @@ public final class RenderCompat {
     public static final Identifier GUI_LIGHT = IdCompat.id("textures/gui/gui_light.png");
     public static final Identifier GUI_DARK = IdCompat.id("textures/gui/gui_dark.png");
 
-    private static final Map<ChestTier, TierSprites> CHEST_SPRITES = new EnumMap<>(ChestTier.class);
+    private static final Map<@NonNull ChestTier, TierSprites> CHEST_SPRITES = new EnumMap<>(ChestTier.class);
 
     static {
         for (ChestTier tier : ChestTier.values()) {
@@ -193,7 +196,10 @@ public final class RenderCompat {
     }
 
     public static SpriteId getChestSprite(ChestTier tier, ChestType chestType) {
-        TierSprites sprites = CHEST_SPRITES.getOrDefault(tier, CHEST_SPRITES.get(ChestTier.COPPER));
+        @Nullable TierSprites sprites = CHEST_SPRITES.get(tier);
+        if (sprites == null) {
+            sprites = Objects.requireNonNull(CHEST_SPRITES.get(ChestTier.COPPER));
+        }
         return switch (chestType) {
             case LEFT -> sprites.left();
             case RIGHT -> sprites.right();
@@ -202,7 +208,7 @@ public final class RenderCompat {
     }
 
     public static RenderType getChestRenderLayer(SpriteId sprite) {
-        return sprite.renderType(RenderTypes::entityCutout);
+        return sprite.renderType(id -> RenderTypes.entityCutout(Objects.requireNonNull(id)));
     }
 
     public static void submitChestModel(
@@ -213,7 +219,7 @@ public final class RenderCompat {
             SpriteGetter materials,
             SpriteId spriteId,
             int light,
-            ModelFeatureRenderer.CrumblingOverlay crumblingOverlay
+            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
     ) {
         queue.submitModel(
                 model,

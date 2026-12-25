@@ -13,10 +13,12 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -46,7 +48,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                                 // copper block at slot 8 (bottom-center)
                                 // Avoids conflicting with Vanilla 1.21.9+ minecraft:copper_chest (8 copper
                                 // ingots + vanilla chest).
-                                var copperBlock = Items.COPPER_BLOCK.weathering().unaffected();
+                                Item copperBlock = Objects.requireNonNull(Items.COPPER_BLOCK.weathering().unaffected());
                                 shaped(RecipeCategory.DECORATIONS, ModBlocks.COPPER_CHEST)
                                                 .pattern("III")
                                                 .pattern("ICI")

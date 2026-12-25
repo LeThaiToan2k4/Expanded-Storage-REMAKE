@@ -13,6 +13,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.Objects;
 
 /**
  * Isolates {@link ExtendedMenuProvider} and opening payload serialization
@@ -24,10 +28,11 @@ public final class NetworkCompat {
 
     /** Lightweight opening metadata sent once when opening a chest; slots sync via vanilla AbstractContainerMenu. */
     public record ChestOpenData(ChestTier tier, boolean doubleChest) {
-        public static final StreamCodec<RegistryFriendlyByteBuf, ChestOpenData> STREAM_CODEC = StreamCodec.of(
-                NetworkCompat::writeOpenData,
-                NetworkCompat::readOpenData
-        );
+        public static final StreamCodec<RegistryFriendlyByteBuf, @NonNull ChestOpenData> STREAM_CODEC =
+                StreamCodec.<RegistryFriendlyByteBuf, @NonNull ChestOpenData>of(
+                        (buf, data) -> NetworkCompat.writeOpenData(Objects.requireNonNull(buf), data),
+                        buf -> NetworkCompat.readOpenData(Objects.requireNonNull(buf))
+                );
     }
 
     @FunctionalInterface
@@ -37,10 +42,10 @@ public final class NetworkCompat {
 
     @FunctionalInterface
     public interface ServerMenuCreator {
-        AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player);
+        @Nullable AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player);
     }
 
-    public static <T extends AbstractContainerMenu> MenuType<T> createScreenHandlerType(ClientHandlerFactory<T> factory) {
+    public static <T extends AbstractContainerMenu> MenuType<@NonNull T> createScreenHandlerType(ClientHandlerFactory<@NonNull T> factory) {
         return new ExtendedMenuType<>(factory::create, ChestOpenData.STREAM_CODEC);
     }
 
@@ -62,7 +67,7 @@ public final class NetworkCompat {
             }
 
             @Override
-            public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
+            public @Nullable AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
                 return creator.createMenu(syncId, playerInventory, player);
             }
         };

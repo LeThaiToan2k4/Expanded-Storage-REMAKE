@@ -4,6 +4,7 @@ import com.thaistoanf.expandedstorage.block.entity.ExpandedChestBlockEntity;
 import com.thaistoanf.expandedstorage.compat.NetworkCompat;
 import com.thaistoanf.expandedstorage.compat.StorageCompat;
 import com.thaistoanf.expandedstorage.core.ChestTier;
+import com.thaistoanf.expandedstorage.registry.ModBlockEntities;
 import com.thaistoanf.expandedstorage.screen.ExpandedChestScreenHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,8 +22,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
@@ -32,7 +34,7 @@ import java.util.function.Supplier;
  */
 public class ExpandedChestBlock extends ChestBlock {
     private final ChestTier tier;
-    private final DoubleBlockCombiner.Combiner<ChestBlockEntity, Optional<MenuProvider>> screenRetriever;
+    private final DoubleBlockCombiner.Combiner<@NonNull ChestBlockEntity, @Nullable MenuProvider> screenRetriever;
 
     public ExpandedChestBlock(
             ChestTier tier,
@@ -41,16 +43,16 @@ public class ExpandedChestBlock extends ChestBlock {
     ) {
         super(entityTypeSupplier, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, settings);
         this.tier = tier;
-        this.screenRetriever = new DoubleBlockCombiner.Combiner<>() {
+        this.screenRetriever = new DoubleBlockCombiner.Combiner<@NonNull ChestBlockEntity, @Nullable MenuProvider>() {
             @Override
-            public Optional<MenuProvider> acceptDouble(ChestBlockEntity first, ChestBlockEntity second) {
+            public @Nullable MenuProvider acceptDouble(ChestBlockEntity first, ChestBlockEntity second) {
                 Container doubleInventory = new CompoundContainer(first, second);
                 Component title = first.hasCustomName()
                         ? first.getDisplayName()
                         : (second.hasCustomName()
                         ? second.getDisplayName()
                         : Component.translatable("container.expandedstorage." + tier.blockId() + "_double"));
-                return Optional.of(NetworkCompat.createExtendedFactory(
+                return NetworkCompat.createExtendedFactory(
                         tier,
                         true,
                         title,
@@ -62,12 +64,12 @@ public class ExpandedChestBlock extends ChestBlock {
                             }
                             return null;
                         }
-                ));
+                );
             }
 
             @Override
-            public Optional<MenuProvider> acceptSingle(ChestBlockEntity single) {
-                return Optional.of(NetworkCompat.createExtendedFactory(
+            public @Nullable MenuProvider acceptSingle(ChestBlockEntity single) {
+                return NetworkCompat.createExtendedFactory(
                         tier,
                         false,
                         single.getDisplayName(),
@@ -78,12 +80,12 @@ public class ExpandedChestBlock extends ChestBlock {
                             }
                             return null;
                         }
-                ));
+                );
             }
 
             @Override
-            public Optional<MenuProvider> acceptNone() {
-                return Optional.empty();
+            public @Nullable MenuProvider acceptNone() {
+                return null;
             }
         };
     }
@@ -98,8 +100,8 @@ public class ExpandedChestBlock extends ChestBlock {
     }
 
     @Override
-    protected MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos) {
-        return this.combine(state, world, pos, false).apply(this.screenRetriever).orElse(null);
+    protected @Nullable MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos) {
+        return this.combine(state, world, pos, false).apply(this.screenRetriever);
     }
 
     @Override
@@ -108,8 +110,8 @@ public class ExpandedChestBlock extends ChestBlock {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
         // Server chests require zero per-tick updates; client chests skip work whenever closed and idle.
-        return world.isClientSide() ? createTickerHelper(type, this.blockEntityType(), ExpandedChestBlockEntity::clientTick) : null;
+        return world.isClientSide() ? createTickerHelper(type, ModBlockEntities.get(this.tier), ExpandedChestBlockEntity::clientTick) : null;
     }
 }

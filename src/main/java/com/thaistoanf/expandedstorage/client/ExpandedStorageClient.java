@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -24,14 +25,16 @@ public class ExpandedStorageClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientConfig.get();
+        MenuScreens.ScreenConstructor<ExpandedChestScreenHandler, ExpandedChestScreen> screenConstructor =
+                (handler, inventory, title) -> new ExpandedChestScreen(Objects.requireNonNull(handler), inventory, title);
         Registry.register(
                 BuiltInClientRegistries.MENU_SCREEN,
                 Objects.requireNonNull(BuiltInRegistries.MENU.getKey(ModScreenHandlers.EXPANDED_CHEST)),
-                (MenuScreens.ScreenConstructor<ExpandedChestScreenHandler, ExpandedChestScreen>) ExpandedChestScreen::new
+                screenConstructor
         );
 
         for (ChestTier tier : ChestTier.values()) {
-            BlockEntityRendererProvider<ExpandedChestBlockEntity, ExpandedChestBlockEntityRenderer.RenderState> provider =
+            BlockEntityRendererProvider<@NonNull ExpandedChestBlockEntity, ExpandedChestBlockEntityRenderer.@NonNull RenderState> provider =
                     new BlockEntityRendererProvider<>() {
                         @Override
                         public ExpandedChestBlockEntityRenderer create(Context ctx) {

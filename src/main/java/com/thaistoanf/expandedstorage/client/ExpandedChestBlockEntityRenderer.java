@@ -29,6 +29,10 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.Objects;
 
 /**
  * Renders single and double tiered chests in Minecraft 26.1+ using {@link ChestModel},
@@ -36,7 +40,7 @@ import net.minecraft.world.phys.Vec3;
  */
 @Environment(EnvType.CLIENT)
 public class ExpandedChestBlockEntityRenderer
-        implements BlockEntityRenderer<ExpandedChestBlockEntity, ExpandedChestBlockEntityRenderer.RenderState> {
+        implements BlockEntityRenderer<@NonNull ExpandedChestBlockEntity, ExpandedChestBlockEntityRenderer.@NonNull RenderState> {
     private final SpriteGetter materials;
     private final ChestModel singleChest;
     private final ChestModel doubleChestLeft;
@@ -64,19 +68,21 @@ public class ExpandedChestBlockEntityRenderer
             RenderState state,
             float tickProgress,
             Vec3 cameraPos,
-            ModelFeatureRenderer.CrumblingOverlay crumblingOverlay
+            ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay
     ) {
         BlockEntityRenderer.super.extractRenderState(entity, state, tickProgress, cameraPos, crumblingOverlay);
         state.tier = entity.getTier();
 
-        Level world = entity.getLevel();
+        @Nullable Level world = entity.getLevel();
         boolean inWorld = world != null;
         BlockState blockState = inWorld
                 ? entity.getBlockState()
                 : ModBlocks.get(entity.getTier()).defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH);
 
-        state.type = blockState.hasProperty(ChestBlock.TYPE) ? blockState.getValue(ChestBlock.TYPE) : ChestType.SINGLE;
-        state.facing = blockState.getValue(ChestBlock.FACING);
+        state.type = blockState.hasProperty(ChestBlock.TYPE)
+                ? Objects.requireNonNull(blockState.<ChestType>getValue(ChestBlock.TYPE))
+                : ChestType.SINGLE;
+        state.facing = Objects.requireNonNull(blockState.<Direction>getValue(ChestBlock.FACING));
 
         DoubleBlockCombiner.NeighborCombineResult<? extends ChestBlockEntity> source = (world != null
                 && blockState.getBlock() instanceof ChestBlock chestBlock)

@@ -7,6 +7,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Isolates inventory serialization ({@link ValueInput} / {@link ValueOutput} in
@@ -18,7 +19,7 @@ public final class StorageCompat {
     }
 
     public static NonNullList<ItemStack> createStackList(int size) {
-        return NonNullList.withSize(size, ItemStack.EMPTY);
+        return NonNullList.<ItemStack>withSize(size, ItemStack.EMPTY);
     }
 
     public static void readInventory(ValueInput view, NonNullList<ItemStack> stacks) {
@@ -29,7 +30,7 @@ public final class StorageCompat {
         ContainerHelper.saveAllItems(view, stacks);
     }
 
-    public static int calculateComparatorSignal(Container inventory) {
+    public static int calculateComparatorSignal(@Nullable Container inventory) {
         return AbstractContainerMenu.getRedstoneSignalFromContainer(inventory);
     }
 }

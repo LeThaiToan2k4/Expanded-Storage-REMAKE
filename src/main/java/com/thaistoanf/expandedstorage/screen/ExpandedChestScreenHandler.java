@@ -128,7 +128,7 @@ public class ExpandedChestScreenHandler extends AbstractContainerMenu {
         }
         ItemStack transferred = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
-        if (slot != null && slot.hasItem()) {
+        if (slot.hasItem()) {
             ItemStack stack = slot.getItem();
             transferred = stack.copy();
             if (slotIndex < this.chestSize) {

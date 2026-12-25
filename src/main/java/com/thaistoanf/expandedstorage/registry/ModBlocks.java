@@ -15,16 +15,18 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 
 /** Registers all six tiered chests and their matching {@link BlockItem}s. */
 public final class ModBlocks {
-    private static final Map<ChestTier, ExpandedChestBlock> BLOCKS = new EnumMap<>(ChestTier.class);
-    private static final Map<ChestTier, BlockItem> ITEMS = new EnumMap<>(ChestTier.class);
+    private static final Map<@NonNull ChestTier, @NonNull ExpandedChestBlock> BLOCKS = new EnumMap<>(ChestTier.class);
+    private static final Map<@NonNull ChestTier, @NonNull BlockItem> ITEMS = new EnumMap<>(ChestTier.class);
 
     public static final ExpandedChestBlock COPPER_CHEST = registerChest(ChestTier.COPPER, MapColor.COLOR_ORANGE,
             BlockSoundSets.COPPER);
@@ -77,15 +79,15 @@ public final class ModBlocks {
     }
 
     public static ExpandedChestBlock get(ChestTier tier) {
-        return BLOCKS.get(tier);
+        return Objects.requireNonNull(BLOCKS.get(tier));
     }
 
     public static Item getItem(ChestTier tier) {
-        return ITEMS.get(tier);
+        return Objects.requireNonNull(ITEMS.get(tier));
     }
 
-    public static Collection<ExpandedChestBlock> allBlocks() {
-        return Collections.unmodifiableCollection(BLOCKS.values());
+    public static Collection<@NonNull ExpandedChestBlock> allBlocks() {
+        return Objects.requireNonNull(Collections.unmodifiableCollection(BLOCKS.values()));
     }
 
     public static void register() {

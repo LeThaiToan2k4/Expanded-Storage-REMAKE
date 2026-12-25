@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -11,6 +12,7 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Objects;
 
 /**
  * Lightweight client preferences persisted to {@code config/expandedstorage-client.json}.
@@ -20,8 +22,8 @@ import java.nio.file.Path;
 public final class ClientConfig {
     public static final String FILE_NAME = "expandedstorage-client.json";
 
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static ClientConfig instance;
+    private static final Gson GSON = Objects.requireNonNull(new GsonBuilder().setPrettyPrinting().create());
+    private static @Nullable ClientConfig instance;
 
     private GuiMode guiMode = GuiMode.ADAPTIVE;
     private boolean darkGui = false;
@@ -30,10 +32,12 @@ public final class ClientConfig {
     }
 
     public static synchronized ClientConfig get() {
-        if (instance == null) {
-            instance = load();
+        ClientConfig current = instance;
+        if (current == null) {
+            current = load();
+            instance = current;
         }
-        return instance;
+        return current;
     }
 
     public GuiMode guiMode() {
@@ -44,7 +48,7 @@ public final class ClientConfig {
         return darkGui;
     }
 
-    public void setGuiMode(GuiMode mode) {
+    public void setGuiMode(@Nullable GuiMode mode) {
         this.guiMode = mode == null ? GuiMode.ADAPTIVE : mode;
         save();
     }
@@ -55,7 +59,7 @@ public final class ClientConfig {
     }
 
     private static Path path() {
-        return FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
+        return Objects.requireNonNull(FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME));
     }
 
     private static ClientConfig load() {
@@ -63,7 +67,7 @@ public final class ClientConfig {
         Path file = path();
         if (Files.isRegularFile(file)) {
             try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-                Data data = GSON.fromJson(reader, Data.class);
+                @Nullable Data data = GSON.fromJson(reader, Data.class);
                 if (data != null) {
                     config.guiMode = GuiMode.parse(data.guiMode);
                     config.darkGui = data.darkGui;
@@ -93,7 +97,7 @@ public final class ClientConfig {
 
     /** Plain JSON shape of the file. */
     private static final class Data {
-        String guiMode = GuiMode.ADAPTIVE.name();
+        @Nullable String guiMode = GuiMode.ADAPTIVE.name();
         boolean darkGui = false;
     }
 }

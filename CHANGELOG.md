@@ -15,6 +15,7 @@ The format is based on Keep a Changelog.
 - Updated `README.md`, `docs/DOCUMENTATION_EN.md`, and `docs/DOCUMENTATION_VN.md` to match the Minecraft `26.4.1` release and `0.170.1+26.4.1` Fabric API baseline.
 
 ### Fixed
+- Added JSpecify `@NullMarked` `package-info.java` descriptors across all mod packages and explicit `@Nullable` / `@NonNull` type-use annotations and local null-narrowing checks across block, block entity, client renderer, screen, registry, data generation, and core layers, eliminating all 173 IDE JSpecify null-analysis and unused-lambda-parameter warnings (`0 errors, 0 warnings`).
 - Verified `expandedstorage.accesswidener` (`validateAccessWidener`) and `Slot.Section` (`CONTAINER`, `INVENTORY`, `HOTBAR`) / `AbstractContainerScreen#updateSlotWidgets` integration against Minecraft `26.4.1` with zero compiler or Gradle warnings under `--warning-mode=all`.
 - Verified zero client-side class imports in common/server packages and 100% localization key parity (`33/33` keys) across `en_us.json` and `vi_vn.json`.
 

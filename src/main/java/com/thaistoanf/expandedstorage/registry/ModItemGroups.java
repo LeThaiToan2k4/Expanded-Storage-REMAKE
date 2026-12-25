@@ -9,20 +9,24 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Objects;
+
 /** Registers the dedicated Expanded Storage creative mode tab. */
 public final class ModItemGroups {
-    public static final CreativeModeTab MAIN = Registry.register(
-            BuiltInRegistries.CREATIVE_MODE_TAB,
-            IdCompat.id("main"),
-            FabricCreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.expandedstorage.main"))
-                    .icon(() -> new ItemStack(ModBlocks.NETHERITE_CHEST))
-                    .displayItems((displayContext, entries) -> {
-                        for (ChestTier tier : ChestTier.values()) {
-                            entries.accept(ModBlocks.get(tier));
-                        }
-                    })
-                    .build()
+    public static final CreativeModeTab MAIN = Objects.requireNonNull(
+            Registry.<CreativeModeTab, CreativeModeTab>register(
+                    BuiltInRegistries.CREATIVE_MODE_TAB,
+                    IdCompat.id("main"),
+                    FabricCreativeModeTab.builder()
+                            .title(Component.translatable("itemGroup.expandedstorage.main"))
+                            .icon(() -> new ItemStack(ModBlocks.NETHERITE_CHEST))
+                            .displayItems((_, entries) -> {
+                                for (ChestTier tier : ChestTier.values()) {
+                                    entries.accept(ModBlocks.get(tier));
+                                }
+                            })
+                            .build()
+            )
     );
 
     private ModItemGroups() {

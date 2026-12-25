@@ -1,5 +1,8 @@
 package com.thaistoanf.expandedstorage.core;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
 import java.util.Locale;
 
 /**
@@ -23,7 +26,7 @@ public enum ChestTier {
     public static final int MINING_IRON = 2;
     public static final int MINING_DIAMOND = 3;
 
-    private static final ChestTier[] VALUES = values();
+    private static final @NonNull ChestTier[] VALUES = values();
 
     private final String id;
     private final int singleSlots;
@@ -111,7 +114,7 @@ public enum ChestTier {
         return index >= 0 && index < VALUES.length ? VALUES[index] : COPPER;
     }
 
-    public static ChestTier byId(String id) {
+    public static ChestTier byId(@Nullable String id) {
         String key = id == null ? "" : id.toLowerCase(Locale.ROOT);
         for (ChestTier tier : VALUES) {
             if (tier.id.equals(key)) {

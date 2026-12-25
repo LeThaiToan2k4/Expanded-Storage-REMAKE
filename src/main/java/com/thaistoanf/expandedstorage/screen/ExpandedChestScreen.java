@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Dynamic 9-slice T-shape chest screen supporting Adaptive Grid, Split-Wing, and Smart Tabbed modes,
@@ -148,7 +149,7 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
         int ty = this.topPos + b.y();
         RenderCompat.drawTab(context, tex, tx, ty, b.width(), b.height(), active);
 
-        String label = Integer.toString(tab.index() + 1);
+        String label = Objects.requireNonNull(Integer.toString(tab.index() + 1));
         int textW = this.font.width(label);
         int labelX = tx + (b.width() - textW) / 2;
         int labelY = ty + (active ? 5 : 7);
@@ -198,10 +199,9 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
         if (this.layout.themeButton().contains(relX, relY)) {
             boolean dark = ClientConfig.get().darkGui();
             Component state = Component.translatable(dark ? "gui.expandedstorage.theme.dark" : "gui.expandedstorage.theme.light");
-            List<Component> lines = List.of(
-                    Component.translatable("gui.expandedstorage.button.theme", state),
-                    Component.translatable("gui.expandedstorage.button.theme.desc").withStyle(ChatFormatting.GRAY)
-            );
+            List<Component> lines = new ArrayList<>(2);
+            lines.add(Component.translatable("gui.expandedstorage.button.theme", state));
+            lines.add(Component.translatable("gui.expandedstorage.button.theme.desc").withStyle(ChatFormatting.GRAY));
             context.setComponentTooltipForNextFrame(this.font, lines, mouseX, mouseY);
             return;
         }

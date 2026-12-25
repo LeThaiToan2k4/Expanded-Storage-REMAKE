@@ -28,7 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -81,7 +83,7 @@ public class ExpandedChestBlockEntity extends ChestBlockEntity {
         this(resolveTier(state), pos, state);
     }
 
-    private static ChestTier resolveTier(BlockState state) {
+    private static ChestTier resolveTier(@Nullable BlockState state) {
         if (state != null && state.getBlock() instanceof ExpandedChestBlock chestBlock) {
             return chestBlock.getTier();
         }
@@ -151,10 +153,11 @@ public class ExpandedChestBlockEntity extends ChestBlockEntity {
 
     @Override
     public void startOpen(ContainerUser user) {
-        if (!this.remove && !user.getLivingEntity().isSpectator() && this.getLevel() != null) {
+        Level level = this.getLevel();
+        if (!this.remove && !user.getLivingEntity().isSpectator() && level != null) {
             this.viewerManager.incrementOpeners(
                     user.getLivingEntity(),
-                    this.getLevel(),
+                    level,
                     this.getBlockPos(),
                     this.getBlockState(),
                     user.getContainerInteractionRange()
@@ -164,10 +167,11 @@ public class ExpandedChestBlockEntity extends ChestBlockEntity {
 
     @Override
     public void stopOpen(ContainerUser user) {
-        if (!this.remove && !user.getLivingEntity().isSpectator() && this.getLevel() != null) {
+        Level level = this.getLevel();
+        if (!this.remove && !user.getLivingEntity().isSpectator() && level != null) {
             this.viewerManager.decrementOpeners(
                     user.getLivingEntity(),
-                    this.getLevel(),
+                    level,
                     this.getBlockPos(),
                     this.getBlockState()
             );
@@ -176,16 +180,18 @@ public class ExpandedChestBlockEntity extends ChestBlockEntity {
 
     @Override
     public List<ContainerUser> getEntitiesWithContainerOpen() {
-        if (this.getLevel() == null) {
-            return List.of();
+        Level level = this.getLevel();
+        if (level == null) {
+            return new ArrayList<>(0);
         }
-        return this.viewerManager.getEntitiesWithContainerOpen(this.getLevel(), this.getBlockPos());
+        return this.viewerManager.getEntitiesWithContainerOpen(level, this.getBlockPos());
     }
 
     @Override
     public void recheckOpen() {
-        if (!this.remove && this.getLevel() != null) {
-            this.viewerManager.recheckOpeners(this.getLevel(), this.getBlockPos(), this.getBlockState());
+        Level level = this.getLevel();
+        if (!this.remove && level != null) {
+            this.viewerManager.recheckOpeners(level, this.getBlockPos(), this.getBlockState());
         }
     }
 
