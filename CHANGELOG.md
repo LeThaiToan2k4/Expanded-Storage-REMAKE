@@ -2,6 +2,11 @@
 
 All notable changes for the **Expanded Storage** Minecraft `26.3` Fabric port are documented in this file.
 
+## [1.0.1+26.3] - 2026-12-25
+
+### Fixed
+- Fixed a GUI mouse input regression in `ExpandedChestScreen` on Minecraft `26.3+` where left-clicking the UI Mode toggle button (`Adaptive Grid`, `Split-Wing`, `Smart Tabbed`), Light/Dark theme toggle button, and `Smart Tabbed` page tabs did not respond due to a legacy `click.button() == 0` check instead of `InputConstants.MOUSE_BUTTON_LEFT` (`1`). Restored button/tab click handling, UI click sound feedback, dynamic layout/slot recalculation, and `ClientConfig` persistence.
+
 ## [1.0.0+26.3] - 2026-11-28
 
 ### Target Environment & Toolchain
@@ -11,10 +16,6 @@ All notable changes for the **Expanded Storage** Minecraft `26.3` Fabric port ar
 - **Java Toolchain:** JDK `25` (`D:\Java\Java-25`, `JavaVersion.VERSION_25`, `options.release = 25`)
 - **Gradle / Loom:** Gradle `9.9.2` with Fabric Loom `1.19.4` (`net.fabricmc.fabric-loom` non-remapping plugin)
 - **Output Artifact:** Standardized JAR naming (`archives_base_name=expandedstorage-rk`, `archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"`), producing `build/libs/expandedstorage-rk-fabric-26.3-1.0.0.jar`.
-
-### Fixed
-- **GUI Button & Smart Tab Click Handling (`ExpandedChestScreen`):**
-  - Replaced the legacy GLFW `click.button() == 0` check in `ExpandedChestScreen#mouseClicked` (and matching release guard in `mouseReleased`) with `InputConstants.MOUSE_BUTTON_LEFT` (`1` in Minecraft `26.3+`), restoring left-click interaction, UI click sound, layout/slot recalculation, and `ClientConfig` persistence for the UI Mode toggle button, Light/Dark Theme toggle button, and Smart Tabbed page tabs.
 
 ### Changed
 - **Vanilla Copper Chest Conflict Fix (`1.21.9+` / `26.1+`):**
