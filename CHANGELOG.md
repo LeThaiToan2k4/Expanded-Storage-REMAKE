@@ -1,29 +1,22 @@
 # Changelog
 
-All notable changes for the **Expanded Storage** Minecraft `26.4` Fabric port are documented in this file.
+All notable changes for the **Expanded Storage** Minecraft `26.4.1` Fabric port are documented in this file.
 The format is based on Keep a Changelog.
 
-## [1.0.0+26.4] - 2026-12-24
+## [1.0.0+26.4.1] - 2026-12-25
 
 ### Added
-- Added official support for **Minecraft `26.4`** (Unobfuscated Official Mojang Mappings) on **Java `25`**, **Fabric Loader `0.20.1`**, and **Fabric API `0.169.4+26.4`**.
-- Added `Slot.Section` categorization (`CONTAINER`, `INVENTORY`, `HOTBAR`) across all dynamic chest, player inventory, and hotbar slots in `ExpandedChestScreenHandler` for Minecraft `26.4`'s `SlotGroup` widget and keyboard navigation system.
-- Verified both client (`runClient`) and dedicated server (`runServer`) startup compatibility on Minecraft `26.4` with standardized output artifact `build/libs/expandedstorage-rk-fabric-26.4-1.0.0.jar`.
+- Added official support for **Minecraft `26.4.1`** (Unobfuscated Official Mojang Mappings) on **Java `25`**, **Fabric Loader `0.20.1`**, and **Fabric API `0.170.1+26.4.1`**.
+- Verified both client (`runClient` with `-Dmixin.debug.verify=true`) and dedicated server (`runServer`) startup compatibility on Minecraft `26.4.1` with standardized output artifact `build/libs/expandedstorage-rk-fabric-26.4.1-1.0.0.jar`.
 
 ### Changed
-- Upgraded build toolchain to **Gradle `9.9.4`** and **Fabric Loom `1.20.2`** (`net.fabricmc.fabric-loom`).
-- Migrated block sound registration in `ModBlocks` from removed `SoundType` to `ResourceKey<BlockSoundSet>` constants in `BlockSoundSets` (`COPPER`, `METAL`, `STONE`, `NETHERITE_BLOCK`).
-- Migrated client menu screen and block entity renderer registration in `ExpandedStorageClient` to `BuiltInClientRegistries.MENU_SCREEN` and `BuiltInClientRegistries.BLOCK_ENTITY_RENDERER`.
-- Migrated `RenderCompat#drawRegion` from `RenderPipelines.GUI_TEXTURED` to `GuiPipeline.TEXTURED`.
-- Migrated `ExpandedChestScreen` to Minecraft `26.4`'s `AbstractContainerScreen` API (`extractRenderState(GuiGraphicsExtractor)`, `extractBackground(GuiGraphicsExtractor)`, `extractLabels(GuiGraphicsExtractor)`, `hasClickedOutside(double, double)`, `GuiGraphicsExtractor#mouseX`/`mouseY`, `SimpleSoundInstance.forUI(Holder<SoundEvent>)`, and `updateSlotWidgets()` synchronization on dynamic layout/tab changes).
-- Hoisted `base.archivesName.get()` outside the `jar.from("LICENSE")` rename closure in `build.gradle` for clean Gradle 9 `--warning-mode=all` execution.
-- Updated `gradle.properties`, `fabric.mod.json` (`"minecraft": "~26.4"`, `"fabricloader": ">=0.20.1"`, `"java": ">=25"`, `"fabric-api": ">=0.169.4+26.4"`), `README.md`, `docs/DOCUMENTATION_EN.md`, and `docs/DOCUMENTATION_VN.md`.
-- Preserved the conflict-free `1.21.9+` / `26.1+` Expanded Copper Chest progression (`expandedstorage:copper_chest` registry ID, `Expanded Copper Chest` / `Ruong Dong Mo Rong` localization, and `"III"`, `"ICI"`, `"IBI"` shaped recipe with `minecraft:copper_block` at slot 8) and re-executed Fabric DataGen (`runDatagen`) across all 25 generated data pack JSON files.
+- Updated target versions in `gradle.properties` and `fabric.mod.json` (`"minecraft": "~26.4.1"`, `"fabricloader": ">=0.20.1"`, `"java": ">=25"`, `"fabric-api": ">=0.170.1+26.4.1"`) on **Gradle `9.9.4`** and **Fabric Loom `1.20.2`**.
+- Re-validated Fabric DataGen (`runDatagen`) across all 25 generated recipes, recipe advancements, block loot tables, and block tags against Minecraft `26.4.1`, preserving the conflict-free Expanded Copper Chest (`expandedstorage:copper_chest`) recipe progression.
+- Updated `README.md`, `docs/DOCUMENTATION_EN.md`, and `docs/DOCUMENTATION_VN.md` to match the Minecraft `26.4.1` release and `0.170.1+26.4.1` Fabric API baseline.
 
 ### Fixed
-- Allocated a distinct `BlockEntityRendererProvider` instance per chest tier when registering into `BuiltInClientRegistries.BLOCK_ENTITY_RENDERER` (`MappedRegistry` rejects shared stateless method-reference singletons across multiple keys).
-- Ensured `ExpandedChestScreen#recomputeLayout` invokes `AbstractContainerScreen#updateSlotWidgets` so `SlotWidget` bounds and active states refresh immediately when opening chests, resizing windows, toggling layout modes (`Adaptive Grid`, `Split-Wing`, `Smart Tabbed`), or switching tabs.
-- Verified zero client-side class imports in common/server packages to prevent `ClassNotFoundException` on Dedicated Servers.
+- Verified `expandedstorage.accesswidener` (`validateAccessWidener`) and `Slot.Section` (`CONTAINER`, `INVENTORY`, `HOTBAR`) / `AbstractContainerScreen#updateSlotWidgets` integration against Minecraft `26.4.1` with zero compiler or Gradle warnings under `--warning-mode=all`.
+- Verified zero client-side class imports in common/server packages and 100% localization key parity (`33/33` keys) across `en_us.json` and `vi_vn.json`.
 
 ### Removed
-- Removed hardcoded machine-local `org.gradle.java.home` path from tracked `gradle.properties` so builds remain portable across environments.
+- Confirmed zero hardcoded local JDK paths, bloated documentation banners, or unused legacy mapping configurations in tracked build files and packaged artifacts.

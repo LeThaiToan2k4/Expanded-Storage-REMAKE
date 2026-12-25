@@ -7,8 +7,8 @@
 - **Mod Name:** Expanded Storage
 - **Mod ID:** `expandedstorage`
 - **Author:** `thaistoanf`
-- **Minecraft Target:** `26.4` (Fabric)
-- **Dependencies:** Fabric Loader (`>=0.20.1`), Fabric API (`>=0.169.4+26.4`), Java `25`
+- **Minecraft Target:** `26.4.1` (Fabric)
+- **Dependencies:** Fabric Loader (`>=0.20.1`), Fabric API (`>=0.170.1+26.4.1`), Java `25`
 - **Repository:** https://github.com/LeThaiToan2k4/Expanded-Storage-REMAKE
 - **CurseForge:** https://www.curseforge.com/members/lethaitoan2k4/projects
 - **Ko-fi:** https://ko-fi.com/thaistoanf
