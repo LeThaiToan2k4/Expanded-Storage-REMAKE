@@ -1,5 +1,6 @@
 package com.thaistoanf.expandedstorage.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.thaistoanf.expandedstorage.compat.RenderCompat;
 import com.thaistoanf.expandedstorage.core.ClientConfig;
 import com.thaistoanf.expandedstorage.core.GuiMode;
@@ -229,7 +230,7 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
 
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
-        if (click.button() == 0) {
+        if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             double relX = click.x() - this.leftPos;
             double relY = click.y() - this.topPos;
 
@@ -268,7 +269,7 @@ public class ExpandedChestScreen extends AbstractContainerScreen<ExpandedChestSc
 
     @Override
     public boolean mouseReleased(MouseButtonEvent click) {
-        if (this.suppressNextRelease) {
+        if (this.suppressNextRelease && click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             this.suppressNextRelease = false;
             return true;
         }

@@ -12,6 +12,10 @@ All notable changes for the **Expanded Storage** Minecraft `26.3` Fabric port ar
 - **Gradle / Loom:** Gradle `9.9.2` with Fabric Loom `1.19.4` (`net.fabricmc.fabric-loom` non-remapping plugin)
 - **Output Artifact:** Standardized JAR naming (`archives_base_name=expandedstorage-rk`, `archivesName = "${project.archives_base_name}-fabric-${project.minecraft_version}"`), producing `build/libs/expandedstorage-rk-fabric-26.3-1.0.0.jar`.
 
+### Fixed
+- **GUI Button & Smart Tab Click Handling (`ExpandedChestScreen`):**
+  - Replaced the legacy GLFW `click.button() == 0` check in `ExpandedChestScreen#mouseClicked` (and matching release guard in `mouseReleased`) with `InputConstants.MOUSE_BUTTON_LEFT` (`1` in Minecraft `26.3+`), restoring left-click interaction, UI click sound, layout/slot recalculation, and `ClientConfig` persistence for the UI Mode toggle button, Light/Dark Theme toggle button, and Smart Tabbed page tabs.
+
 ### Changed
 - **Vanilla Copper Chest Conflict Fix (`1.21.9+` / `26.1+`):**
   - Preserved internal registry ID `expandedstorage:copper_chest` across blocks, items, block entities, textures, and loot tables so worlds upgrading from `1.20.1`-`26.2` retain all chests and stored contents.
