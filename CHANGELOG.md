@@ -21,6 +21,7 @@ The format is based on Keep a Changelog.
 - Preserved the conflict-free `1.21.9+` / `26.1+` Expanded Copper Chest progression (`expandedstorage:copper_chest` registry ID, `Expanded Copper Chest` / `Ruong Dong Mo Rong` localization, and `"III"`, `"ICI"`, `"IBI"` shaped recipe with `minecraft:copper_block` at slot 8) and re-executed Fabric DataGen (`runDatagen`) across all 25 generated data pack JSON files.
 
 ### Fixed
+- Fixed GUI button and Smart Tabbed tab left-click handling in `ExpandedChestScreen#mouseClicked` (and matching release guard in `mouseReleased`) by replacing the legacy GLFW `click.button() == 0` check with `InputConstants.MOUSE_BUTTON_LEFT` (`1` in Minecraft `26.3+`), restoring UI Mode cycling, Light/Dark theme toggling, Smart Tabbed page switching, UI click sounds, `ClientConfig` persistence, and `updateSlotWidgets()` slot synchronization.
 - Allocated a distinct `BlockEntityRendererProvider` instance per chest tier when registering into `BuiltInClientRegistries.BLOCK_ENTITY_RENDERER` (`MappedRegistry` rejects shared stateless method-reference singletons across multiple keys).
 - Ensured `ExpandedChestScreen#recomputeLayout` invokes `AbstractContainerScreen#updateSlotWidgets` so `SlotWidget` bounds and active states refresh immediately when opening chests, resizing windows, toggling layout modes (`Adaptive Grid`, `Split-Wing`, `Smart Tabbed`), or switching tabs.
 - Verified zero client-side class imports in common/server packages to prevent `ClassNotFoundException` on Dedicated Servers.
