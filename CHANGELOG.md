@@ -3,6 +3,11 @@
 All notable changes for the **Expanded Storage** Minecraft `26.4.1` Fabric port are documented in this file.
 The format is based on Keep a Changelog.
 
+## [1.0.1+26.4.1] - 2026-12-25
+
+### Fixed
+- Fixed a GUI mouse input regression in `ExpandedChestScreen` on Minecraft `26.3+` where left-clicking the UI Mode toggle button (`Adaptive Grid`, `Split-Wing`, `Smart Tabbed`), Light/Dark theme toggle button, and `Smart Tabbed` page tabs did not respond due to a legacy `click.button() == 0` check instead of `InputConstants.MOUSE_BUTTON_LEFT` (`1`). Restored button/tab click handling, UI click sound feedback, `updateSlotWidgets()` slot synchronization, and `ClientConfig` persistence.
+
 ## [1.0.0+26.4.1] - 2026-12-25
 
 ### Added
@@ -15,7 +20,6 @@ The format is based on Keep a Changelog.
 - Updated `README.md`, `docs/DOCUMENTATION_EN.md`, and `docs/DOCUMENTATION_VN.md` to match the Minecraft `26.4.1` release and `0.170.1+26.4.1` Fabric API baseline.
 
 ### Fixed
-- Fixed GUI button and Smart Tabbed tab left-click handling in `ExpandedChestScreen#mouseClicked` (and matching release guard in `mouseReleased`) by replacing the legacy GLFW `click.button() == 0` check with `InputConstants.MOUSE_BUTTON_LEFT` (`1` in Minecraft `26.3+`), restoring UI Mode cycling, Light/Dark theme toggling, Smart Tabbed page switching, UI click sounds, `ClientConfig` persistence, and `updateSlotWidgets()` slot synchronization.
 - Added JSpecify `@NullMarked` `package-info.java` descriptors across all mod packages and explicit `@Nullable` / `@NonNull` type-use annotations and local null-narrowing checks across block, block entity, client renderer, screen, registry, data generation, and core layers, eliminating all 173 IDE JSpecify null-analysis and unused-lambda-parameter warnings (`0 errors, 0 warnings`).
 - Verified `expandedstorage.accesswidener` (`validateAccessWidener`) and `Slot.Section` (`CONTAINER`, `INVENTORY`, `HOTBAR`) / `AbstractContainerScreen#updateSlotWidgets` integration against Minecraft `26.4.1` with zero compiler or Gradle warnings under `--warning-mode=all`.
 - Verified zero client-side class imports in common/server packages and 100% localization key parity (`33/33` keys) across `en_us.json` and `vi_vn.json`.
